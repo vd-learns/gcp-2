@@ -1,0 +1,440 @@
+{
+  "project_id": "vd-learns-hackathon",
+  "source_system": "BankEvalDB",
+  "source_file": "gs://source-vd-learns/text-files/Day0_Interleaved.txt",
+  "target_dataset": "bronze_vd_learns",
+  "control_dataset": "control_vd_learns",
+  "batch_id": "DAY0_BASELINE",
+  "quarantine_table": "ingestion_quarantine",
+  "batch_audit_table": "ingestion_batch_audit",
+  "entity_audit_table": "ingestion_entity_audit",
+  "parser": {
+    "delimiter": "|",
+    "header_prefix": "HDR",
+    "footer_prefix": "FTR",
+    "footer_record_count_label": "RECORDCOUNT",
+    "multiline_records": true,
+    "strict_entity_set": true
+  },
+  "bronze": {
+    "store_source_columns_as": "STRING",
+    "add_metadata_columns": true,
+    "write_mode": "append"
+  },
+  "entities": {
+    "BRANCHES": {
+      "target_table": "branches",
+      "primary_key": "BranchID",
+      "required_columns": [
+        "BranchID"
+      ],
+      "columns": [
+        {
+          "name": "BranchID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BranchName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Town",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "County",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Region",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "SortCodePrefix",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "OpenDate",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "EMPLOYEES": {
+      "target_table": "employees",
+      "primary_key": "EmployeeID",
+      "required_columns": [
+        "EmployeeID"
+      ],
+      "columns": [
+        {
+          "name": "EmployeeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BranchID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "FirstName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "LastName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "JobTitle",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "HireDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "ManagerID",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "CUSTOMERS": {
+      "target_table": "customers",
+      "primary_key": "CustomerID",
+      "required_columns": [
+        "CustomerID"
+      ],
+      "columns": [
+        {
+          "name": "CustomerID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "FirstName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "LastName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "DateOfBirth",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "NationalInsuranceNumber",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Email",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Phone",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AddressLine1",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Town",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "County",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "PostCode",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CustomerSegment",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "KYCStatus",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CreatedDate",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "ACCOUNTTYPES": {
+      "target_table": "accounttypes",
+      "primary_key": "AccountTypeID",
+      "required_columns": [
+        "AccountTypeID"
+      ],
+      "columns": [
+        {
+          "name": "AccountTypeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "TypeName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "InterestRate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "MinBalance",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "OverdraftLimit",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "ACCOUNTS": {
+      "target_table": "accounts",
+      "primary_key": "AccountID",
+      "required_columns": [
+        "AccountID"
+      ],
+      "columns": [
+        {
+          "name": "AccountID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CustomerID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BranchID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountTypeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "SortCode",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountNumber",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "OpenDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CloseDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Status",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CurrentBalance",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Currency",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "CARDS": {
+      "target_table": "cards",
+      "primary_key": "CardID",
+      "required_columns": [
+        "CardID"
+      ],
+      "columns": [
+        {
+          "name": "CardID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CardNumberMasked",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CardType",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "IssueDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "ExpiryDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Status",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "TRANSACTIONTYPES": {
+      "target_table": "transactiontypes",
+      "primary_key": "TransactionTypeID",
+      "required_columns": [
+        "TransactionTypeID"
+      ],
+      "columns": [
+        {
+          "name": "TransactionTypeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "TypeName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Category",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "TRANSACTIONS": {
+      "target_table": "transactions",
+      "primary_key": "TransactionID",
+      "required_columns": [
+        "TransactionID"
+      ],
+      "columns": [
+        {
+          "name": "TransactionID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "TransactionTypeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "TransactionDateTime",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Amount",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Currency",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Channel",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "MerchantCategory",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Description",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BalanceAfter",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "EmployeeID",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "LOANS": {
+      "target_table": "loans",
+      "primary_key": "LoanID",
+      "required_columns": [
+        "LoanID"
+      ],
+      "columns": [
+        {
+          "name": "LoanID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CustomerID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BranchID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "LoanType",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "PrincipalAmount",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "InterestRate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "TermMonths",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "StartDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Status",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "LOANPAYMENTS": {
+      "target_table": "loanpayments",
+      "primary_key": "PaymentID",
+      "required_columns": [
+        "PaymentID"
+      ],
+      "columns": [
+        {
+          "name": "PaymentID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "LoanID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "DueDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "PaymentDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AmountDue",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AmountPaid",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "PaymentStatus",
+          "logical_type": "STRING"
+        }
+      ]
+    }
+  }
+}

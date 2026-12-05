@@ -1,0 +1,4 @@
+.gitattributes
+.DS_Store
+**/.DS_Store
+Usecase.docx

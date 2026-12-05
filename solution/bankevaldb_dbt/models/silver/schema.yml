@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: slv_customers
+    columns:
+      - name: CustomerID
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_accounttypes
+    columns:
+      - name: AccountTypeID
+        data_tests:
+          - not_null
+          - unique
+
+  - name: slv_accounts
+    columns:
+      - name: AccountID
+        data_tests:
+          - not_null
+          - unique
+      - name: CustomerID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_customers')
+                field: CustomerID
+      - name: AccountTypeID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_accounttypes')
+                field: AccountTypeID
+
+  - name: slv_transactions
+    columns:
+      - name: TransactionID
+        data_tests:
+          - not_null
+          - unique
+      - name: AccountID
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('slv_accounts')
+                field: AccountID

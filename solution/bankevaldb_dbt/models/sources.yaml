@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bankevaldb_bronze
+    description: "BankEvalDB raw source tables ingested by PySpark into BigQuery Bronze."
+
+    database: vd-learns-hackathon
+    schema: bronze_vd_learns
+
+    tables:
+      - name: branches
+      - name: employees
+      - name: customers
+      - name: accounttypes
+      - name: accounts
+      - name: cards
+      - name: transactiontypes
+      - name: transactions
+      - name: loans
+      - name: loanpayments

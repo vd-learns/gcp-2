@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: dim_customer
+    columns:
+      - name: CustomerID
+        data_tests: [not_null]
+  - name: dim_account
+    columns:
+      - name: AccountID
+        data_tests: [not_null]
+  - name: dim_accounttype
+    columns:
+      - name: AccountTypeID
+        data_tests: [not_null, unique]
+  - name: fact_transactions
+    columns:
+      - name: TransactionID
+        data_tests: [not_null, unique]
+  - name: kpi_top5_customers
+    columns:
+      - name: CustomerID
+        data_tests: [not_null]
+  - name: kpi_product_revenue_contribution
+    columns:
+      - name: AccountTypeID
+        data_tests: [not_null]
