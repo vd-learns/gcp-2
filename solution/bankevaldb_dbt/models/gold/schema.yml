@@ -1,26 +1,36 @@
 version: 2
+
 models:
-  - name: dim_customer
+  - name: gold_customer_account_transactions
+    description: One row per valid transaction, joined to its valid account and customer.
     columns:
-      - name: CustomerID
-        data_tests: [not_null]
-  - name: dim_account
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: gold_customer_transaction_summary
+    description: Customer transaction count and absolute GBP transaction value across their accounts.
     columns:
-      - name: AccountID
-        data_tests: [not_null]
-  - name: dim_accounttype
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: gold_top_5_customers
+    description: Top five customers by absolute GBP transaction value; CustomerID breaks ties.
     columns:
-      - name: AccountTypeID
-        data_tests: [not_null, unique]
-  - name: fact_transactions
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: customer_rank
+        tests: [not_null, unique]
+
+  - name: gold_high_value_transactions
+    description: GBP transactions with a positive amount greater than 100,000, with customer and account identifiers.
     columns:
-      - name: TransactionID
-        data_tests: [not_null, unique]
-  - name: kpi_top5_customers
-    columns:
-      - name: CustomerID
-        data_tests: [not_null]
-  - name: kpi_product_revenue_contribution
-    columns:
-      - name: AccountTypeID
-        data_tests: [not_null]
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: account_id
+        tests: [not_null]
