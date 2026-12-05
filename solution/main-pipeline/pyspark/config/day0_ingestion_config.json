@@ -1,38 +1,18 @@
 {
   "project_id": "dbs-data-ai-ai-core",
-  "source_system": "BankEvalDB",
-  "source_file": "gs://REPLACE_WITH_BUCKET_NAME/REPLACE_WITH_DAY0_OBJECT_NAME",
-  "target_dataset": "REPLACE_WITH_BRONZE_DATASET",
-  "control_dataset": "REPLACE_WITH_CONTROL_DATASET",
-  "batch_id": "DAY0_BASELINE",
-  "quarantine_table": "ingestion_quarantine",
-  "batch_audit_table": "ingestion_batch_audit",
-  "entity_audit_table": "ingestion_entity_audit",
-  "required_entities": [
-    "CUSTOMERS",
-    "ACCOUNTS",
-    "TRANSACTIONS"
-  ],
+  "target_dataset": "hack96_ws03_bronze",
   "parser": {
     "delimiter": "|",
     "header_prefix": "HDR",
     "footer_prefix": "FTR",
-    "footer_record_count_label": "RECORDCOUNT",
-    "multiline_records": true,
-    "strict_entity_set": false
+    "footer_record_count_label": "RECORDCOUNT"
   },
-  "bronze": {
-    "store_source_columns_as": "STRING",
-    "add_metadata_columns": true,
-    "write_mode": "append"
-  },
+  "write_mode": "append",
+  "source_file": "gs://YOUR_BUCKET/YOUR_DAY0_SOURCE_FILE.txt",
+  "batch_id": "HACK96_WS03_DAY0",
   "entities": {
     "CUSTOMERS": {
       "target_table": "customers",
-      "primary_key": "CustomerID",
-      "required_columns": [
-        "CustomerID"
-      ],
       "columns": [
         {
           "name": "CustomerID",
@@ -94,10 +74,6 @@
     },
     "ACCOUNTS": {
       "target_table": "accounts",
-      "primary_key": "AccountID",
-      "required_columns": [
-        "AccountID"
-      ],
       "columns": [
         {
           "name": "AccountID",
@@ -147,10 +123,6 @@
     },
     "TRANSACTIONS": {
       "target_table": "transactions",
-      "primary_key": "TransactionID",
-      "required_columns": [
-        "TransactionID"
-      ],
       "columns": [
         {
           "name": "TransactionID",
