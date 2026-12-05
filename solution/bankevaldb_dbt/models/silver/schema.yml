@@ -1,48 +1,40 @@
 version: 2
 
 models:
-  - name: slv_customers
+  - name: silver_customers
+    description: Current customer records. Day 1 updates overwrite Day 0 values (SCD Type 1).
     columns:
-      - name: CustomerID
-        data_tests:
-          - not_null
-          - unique
+      - name: customer_id
+        tests: [not_null, unique]
 
-  - name: slv_accounttypes
+  - name: silver_accounts
+    description: Current accounts with a valid customer relationship.
     columns:
-      - name: AccountTypeID
-        data_tests:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
           - not_null
-          - unique
+          - relationships:
+              to: ref('silver_customers')
+              field: customer_id
 
-  - name: slv_accounts
+  - name: silver_transactions
+    description: Valid Day 0 transaction history with a valid account relationship.
     columns:
-      - name: AccountID
-        data_tests:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests:
           - not_null
-          - unique
-      - name: CustomerID
-        data_tests:
           - relationships:
-              arguments:
-                to: ref('slv_customers')
-                field: CustomerID
-      - name: AccountTypeID
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('slv_accounttypes')
-                field: AccountTypeID
+              to: ref('silver_accounts')
+              field: account_id
 
-  - name: slv_transactions
+  - name: silver_validation_rejections
+    description: Record-level rejects for missing keys, duplicate business keys and unmatched relationships.
     columns:
-      - name: TransactionID
-        data_tests:
-          - not_null
-          - unique
-      - name: AccountID
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('slv_accounts')
-                field: AccountID
+      - name: entity_name
+        tests: [not_null]
+      - name: rejection_rule
+        tests: [not_null]
