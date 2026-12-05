@@ -1,0 +1,148 @@
+{
+  "project_id": "dbs-data-ai-ai-core",
+  "source_system": "BankEvalDB",
+  "source_file": "gs://REPLACE_WITH_BUCKET_NAME/REPLACE_WITH_DAY1_OBJECT_NAME",
+  "target_dataset": "REPLACE_WITH_BRONZE_DATASET",
+  "control_dataset": "REPLACE_WITH_CONTROL_DATASET",
+  "batch_id": "DAY1_CUSTOMERS_ACCOUNTS",
+  "quarantine_table": "ingestion_quarantine",
+  "batch_audit_table": "ingestion_batch_audit",
+  "entity_audit_table": "ingestion_entity_audit",
+  "required_entities": [
+    "CUSTOMERS",
+    "ACCOUNTS"
+  ],
+  "parser": {
+    "delimiter": "|",
+    "header_prefix": "HDR",
+    "footer_prefix": "FTR",
+    "footer_record_count_label": "RECORDCOUNT",
+    "multiline_records": true,
+    "strict_entity_set": false
+  },
+  "bronze": {
+    "store_source_columns_as": "STRING",
+    "add_metadata_columns": true,
+    "write_mode": "append"
+  },
+  "entities": {
+    "CUSTOMERS": {
+      "target_table": "customers",
+      "primary_key": "CustomerID",
+      "required_columns": [
+        "CustomerID"
+      ],
+      "columns": [
+        {
+          "name": "CustomerID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "FirstName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "LastName",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "DateOfBirth",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "NationalInsuranceNumber",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Email",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Phone",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AddressLine1",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Town",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "County",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "PostCode",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CustomerSegment",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "KYCStatus",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CreatedDate",
+          "logical_type": "STRING"
+        }
+      ]
+    },
+    "ACCOUNTS": {
+      "target_table": "accounts",
+      "primary_key": "AccountID",
+      "required_columns": [
+        "AccountID"
+      ],
+      "columns": [
+        {
+          "name": "AccountID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CustomerID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "BranchID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountTypeID",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "SortCode",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "AccountNumber",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "OpenDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CloseDate",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Status",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "CurrentBalance",
+          "logical_type": "STRING"
+        },
+        {
+          "name": "Currency",
+          "logical_type": "STRING"
+        }
+      ]
+    }
+  }
+}

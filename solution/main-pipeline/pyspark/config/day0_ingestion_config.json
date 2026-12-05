@@ -1,20 +1,25 @@
 {
-  "project_id": "vd-learns-hackathon",
+  "project_id": "dbs-data-ai-ai-core",
   "source_system": "BankEvalDB",
-  "source_file": "gs://source-vd-learns/text-files/Day0_Interleaved.txt",
-  "target_dataset": "bronze_vd_learns",
-  "control_dataset": "control_vd_learns",
+  "source_file": "gs://REPLACE_WITH_BUCKET_NAME/REPLACE_WITH_DAY0_OBJECT_NAME",
+  "target_dataset": "REPLACE_WITH_BRONZE_DATASET",
+  "control_dataset": "REPLACE_WITH_CONTROL_DATASET",
   "batch_id": "DAY0_BASELINE",
   "quarantine_table": "ingestion_quarantine",
   "batch_audit_table": "ingestion_batch_audit",
   "entity_audit_table": "ingestion_entity_audit",
+  "required_entities": [
+    "CUSTOMERS",
+    "ACCOUNTS",
+    "TRANSACTIONS"
+  ],
   "parser": {
     "delimiter": "|",
     "header_prefix": "HDR",
     "footer_prefix": "FTR",
     "footer_record_count_label": "RECORDCOUNT",
     "multiline_records": true,
-    "strict_entity_set": true
+    "strict_entity_set": false
   },
   "bronze": {
     "store_source_columns_as": "STRING",
@@ -22,80 +27,6 @@
     "write_mode": "append"
   },
   "entities": {
-    "BRANCHES": {
-      "target_table": "branches",
-      "primary_key": "BranchID",
-      "required_columns": [
-        "BranchID"
-      ],
-      "columns": [
-        {
-          "name": "BranchID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "BranchName",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "Town",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "County",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "Region",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "SortCodePrefix",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "OpenDate",
-          "logical_type": "STRING"
-        }
-      ]
-    },
-    "EMPLOYEES": {
-      "target_table": "employees",
-      "primary_key": "EmployeeID",
-      "required_columns": [
-        "EmployeeID"
-      ],
-      "columns": [
-        {
-          "name": "EmployeeID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "BranchID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "FirstName",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "LastName",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "JobTitle",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "HireDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "ManagerID",
-          "logical_type": "STRING"
-        }
-      ]
-    },
     "CUSTOMERS": {
       "target_table": "customers",
       "primary_key": "CustomerID",
@@ -161,35 +92,6 @@
         }
       ]
     },
-    "ACCOUNTTYPES": {
-      "target_table": "accounttypes",
-      "primary_key": "AccountTypeID",
-      "required_columns": [
-        "AccountTypeID"
-      ],
-      "columns": [
-        {
-          "name": "AccountTypeID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "TypeName",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "InterestRate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "MinBalance",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "OverdraftLimit",
-          "logical_type": "STRING"
-        }
-      ]
-    },
     "ACCOUNTS": {
       "target_table": "accounts",
       "primary_key": "AccountID",
@@ -243,64 +145,6 @@
         }
       ]
     },
-    "CARDS": {
-      "target_table": "cards",
-      "primary_key": "CardID",
-      "required_columns": [
-        "CardID"
-      ],
-      "columns": [
-        {
-          "name": "CardID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "AccountID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "CardNumberMasked",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "CardType",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "IssueDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "ExpiryDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "Status",
-          "logical_type": "STRING"
-        }
-      ]
-    },
-    "TRANSACTIONTYPES": {
-      "target_table": "transactiontypes",
-      "primary_key": "TransactionTypeID",
-      "required_columns": [
-        "TransactionTypeID"
-      ],
-      "columns": [
-        {
-          "name": "TransactionTypeID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "TypeName",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "Category",
-          "logical_type": "STRING"
-        }
-      ]
-    },
     "TRANSACTIONS": {
       "target_table": "transactions",
       "primary_key": "TransactionID",
@@ -350,88 +194,6 @@
         },
         {
           "name": "EmployeeID",
-          "logical_type": "STRING"
-        }
-      ]
-    },
-    "LOANS": {
-      "target_table": "loans",
-      "primary_key": "LoanID",
-      "required_columns": [
-        "LoanID"
-      ],
-      "columns": [
-        {
-          "name": "LoanID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "CustomerID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "BranchID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "LoanType",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "PrincipalAmount",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "InterestRate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "TermMonths",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "StartDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "Status",
-          "logical_type": "STRING"
-        }
-      ]
-    },
-    "LOANPAYMENTS": {
-      "target_table": "loanpayments",
-      "primary_key": "PaymentID",
-      "required_columns": [
-        "PaymentID"
-      ],
-      "columns": [
-        {
-          "name": "PaymentID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "LoanID",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "DueDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "PaymentDate",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "AmountDue",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "AmountPaid",
-          "logical_type": "STRING"
-        },
-        {
-          "name": "PaymentStatus",
           "logical_type": "STRING"
         }
       ]
