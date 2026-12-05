@@ -68,8 +68,17 @@ def validate_config(c):
         req = spec.get("required_columns", [])
         if not isinstance(req, list) or not set(req).issubset(set(names)):
             raise ValueError(f"Invalid required_columns in {entity}")
-    log.info("Configuration validated for %d entities; Bronze dataset=%s; control dataset=%s",
-             len(c["entities"]), c["target_dataset"], c["control_dataset"])
+    required_entities = c.get("required_entities", list(c["entities"].keys()))
+    if not isinstance(required_entities, list) or not required_entities:
+        raise ValueError("required_entities must be a non-empty list")
+    if len(required_entities) != len(set(required_entities)):
+        raise ValueError("required_entities contains duplicates")
+    if not set(required_entities).issubset(set(c["entities"])):
+        raise ValueError("required_entities must be a subset of configured entities")
+    log.info(
+        "Configuration validated for %d entities; required blocks=%s; Bronze dataset=%s; control dataset=%s",
+        len(c["entities"]), required_entities, c["target_dataset"], c["control_dataset"]
+    )
 
 def parse_file(text, c):
     d, hp, fp, fl = (c["parser"][k] for k in ("delimiter","header_prefix","footer_prefix","footer_record_count_label"))
@@ -81,8 +90,11 @@ def parse_file(text, c):
         if entity is None: return
         if pending is not None or footer is None or len(records) != footer:
             raise ValueError(f"Incomplete block/count mismatch for {entity}; footer={footer}, parsed={len(records)}")
-        parsed[entity] = {"records": records, "footer_count": footer}
-        log.info("Parsed %s: %d rows", entity, len(records))
+        if entity in c["entities"]:
+            parsed[entity] = {"records": records, "footer_count": footer}
+            log.info("Selected entity %s: %d rows", entity, len(records))
+        else:
+            log.info("Ignored unconfigured entity block %s: %d rows", entity, len(records))
         entity, headers, records, footer, recno, pending = None, None, [], None, 0, None
 
     for line_no, line in enumerate(text.splitlines(), 1):
@@ -131,8 +143,10 @@ def parse_file(text, c):
             raise ValueError(f"Too many delimiters in {entity} near line {line_no}")
     if pending is not None: raise ValueError("File ended with incomplete record")
     finish()
-    missing = set(c["entities"]) - set(parsed)
-    if missing: raise ValueError(f"Missing configured entities: {sorted(missing)}")
+    expected_entities = set(c.get("required_entities", list(c["entities"].keys())))
+    missing = expected_entities - set(parsed)
+    if missing:
+        raise ValueError(f"Missing required entity blocks: {sorted(missing)}")
     return parsed
 
 def make_df(spark, data, spec, c, fingerprint, ingested):
